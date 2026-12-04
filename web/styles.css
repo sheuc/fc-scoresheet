@@ -974,9 +974,7 @@ body.editing { overflow: hidden; }
 
 /* ---- introduction, screenshot example, privacy note and disclaimer ---- */
 .intro { margin: 0 0 16px; }
-.intro-lead { margin: 0 0 10px; font-size: 17px; }
-.intro-points { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.intro-points li { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border: 1px solid var(--accent-glow); }
+.intro-lead { margin: 0; font-size: 17px; }
 .example, .privacy { font-size: 13.5px; }
 .example { margin-top: 10px; }
 .example summary, .privacy summary { cursor: pointer; width: fit-content; padding: 10px 0; font-weight: 600; border-radius: 8px; }
