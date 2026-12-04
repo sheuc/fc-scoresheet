@@ -3,7 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FC Scoresheet</title>
+  <title>FC Scoresheet: goal and stat tracker for FC Mobile</title>
+  <meta name="description" content="Turn your FC Mobile match screenshots into goal totals, season stats and a share card. Free, and your screenshots stay on your device. Unofficial fan tool." />
+  <link rel="canonical" href="https://sheuc.github.io/fc-scoresheet/" />
+  <!-- Link previews (Discord, Reddit, X, messaging apps). The addresses must be absolute. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FC Scoresheet" />
+  <meta property="og:title" content="FC Scoresheet: goal and stat tracker for FC Mobile" />
+  <meta property="og:description" content="Turn your FC Mobile match screenshots into goal totals, season stats and a share card. Free, and your screenshots stay on your device. Unofficial fan tool." />
+  <meta property="og:url" content="https://sheuc.github.io/fc-scoresheet/" />
+  <meta property="og:image" content="https://sheuc.github.io/fc-scoresheet/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FC Scoresheet: goals and stats from your FC Mobile screenshots" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- Apply the saved theme before first paint (default: dark) to avoid a flash -->
   <script>
     (function () {
@@ -46,7 +59,7 @@
         </div>
         <div>
           <h1>FC <span>Scoresheet</span></h1>
-          <p>Scan match screenshots, count goals, update your spreadsheet.</p>
+          <p>Goals and stats from your FC Mobile match screenshots.</p>
         </div>
       </div>
       <div class="header-actions">
@@ -63,6 +76,16 @@
     </header>
 
     <main>
+    <!-- What this is, for someone arriving from a shared link -->
+    <section class="intro" aria-label="About this tool">
+      <p class="intro-lead">Turn your <strong>FC Mobile</strong> match screenshots into goal totals, season stats, a spreadsheet and a card to share.</p>
+      <ul class="intro-points">
+        <li>Free, no account</li>
+        <li>Screenshots stay on your device</li>
+        <li>Game set to English only</li>
+      </ul>
+    </section>
+
     <!-- A short version of the Community panel (filled in once the shared totals have loaded) -->
     <section class="community-strip" id="community-top" aria-label="Community totals" hidden>
       <div class="cs-head"><span class="cs-title">Community</span><a class="cs-more" href="#community-card">See all</a></div>
@@ -141,6 +164,42 @@
       </div>
 
       <div class="file-meta">If a game's goal list is cut off, add 2–3 screenshots of that same game (scrolled). Duplicate goals are merged automatically.</div>
+      <details class="example">
+        <summary>What should a screenshot look like?</summary>
+        <figure>
+          <!-- A drawing, not a real screenshot: no game artwork, crests or other players' names -->
+          <svg viewBox="0 0 640 300" role="img" aria-labelledby="example-alt">
+            <title id="example-alt">Drawing of the screen after a match: the final score at the top, then each goal with its minute and scorer, and the whole screen visible.</title>
+            <rect width="640" height="300" rx="14" fill="#0a0f1a"/>
+            <g fill="#f2f6ff" font-family="Inter, system-ui, sans-serif" font-weight="700" text-anchor="middle">
+              <text x="150" y="66" font-size="20">Your club</text>
+              <text x="490" y="66" font-size="20">Opponent</text>
+              <text x="262" y="70" font-size="40" font-weight="800">2</text>
+              <text x="378" y="70" font-size="40" font-weight="800">1</text>
+              <text x="320" y="66" font-size="15" fill="#8b9cb8">90:00</text>
+              <path d="M70 96H570M70 244H570" stroke="#2a3650" stroke-width="1.5"/>
+              <g font-size="18" font-weight="500">
+                <text x="178" y="134">Bellingham</text><circle cx="260" cy="128" r="8"/><text x="320" y="134">23'</text>
+                <text x="320" y="176">58'</text><circle cx="380" cy="170" r="8"/><text x="462" y="176">Saka</text>
+                <text x="178" y="218">Haaland</text><circle cx="260" cy="212" r="8"/><text x="320" y="218">90'+2'</text>
+              </g>
+              <g fill="none" stroke="#33d6c0" stroke-width="2">
+                <rect x="74" y="115" width="52" height="27" rx="13.5"/><rect x="514" y="157" width="52" height="27" rx="13.5"/><rect x="74" y="199" width="52" height="27" rx="13.5"/>
+              </g>
+              <path d="M95 122l12 6.5-12 6.5zM535 164l12 6.5-12 6.5zM95 206l12 6.5-12 6.5z"/>
+              <g font-size="13" fill="#8b9cb8"><text x="140" y="275">MATCH STATS</text><text x="500" y="275">PLAYSTYLES</text></g>
+              <circle cx="304" cy="271" r="4" fill="#5b6880"/><circle cx="320" cy="271" r="4" fill="#00ff87"/><circle cx="336" cy="271" r="4" fill="#5b6880"/>
+            </g>
+          </svg>
+          <figcaption>A drawing of the newer match screen. The older one, with green GOAL labels, works too.</figcaption>
+        </figure>
+        <ul>
+          <li>Take it on the screen shown right after a match, with the score and goal list visible.</li>
+          <li>Upload the whole screen, without cropping or drawing on it. Make sure no notification covers the top.</li>
+          <li>For match stats on the newer screen, also screenshot the <strong>Match Stats</strong> page of the same game. The older screen already shows them.</li>
+          <li>The game must be set to English.</li>
+        </ul>
+      </details>
     </section>
 
     <div class="controls">
@@ -209,7 +268,7 @@
         </span>
         <h2 class="card-title">Community</h2>
       </div>
-      <p class="sub">Totals from everyone who chose to add their scans.</p>
+      <p class="sub">Totals from everyone who chose to add their scans. A player's goals appear once their name has been reviewed.</p>
       <div id="community-body"></div>
     </section>
 
@@ -217,6 +276,18 @@
 
     <footer class="app-footer">
       <button id="report-open" type="button" class="link-btn" data-report-open aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9"/><path d="M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6z"/><path d="M12 20v-9M6 13H2M22 13h-4M6.5 18.5L3.5 20.5M17.5 18.5l3 2"/></svg>Report a bug</button>
+      <details class="privacy" id="privacy">
+        <summary>Privacy</summary>
+        <h3>Stays on your device</h3>
+        <p>Your screenshots, spreadsheet, scan results and share card are processed in your browser and are never uploaded. Your browser remembers your settings (theme, share card choices, community choice) and which goals you have already shared, and keeps a copy of the app so it can work offline. Clearing this site's data removes all of it. There are no cookies, ads or analytics.</p>
+        <h3>What other companies see</h3>
+        <p>The site is hosted on GitHub Pages. When the page opens, it also asks a Google service for the community totals. As with any website, GitHub and Google receive your IP address and basic browser details.</p>
+        <h3>Community totals (only if you tick the box)</h3>
+        <p>When you save with the box ticked, the app sends player names, goal counts, the number of games and a scrambled ID that stops the same goals being counted twice. They are kept in the developer's Google Sheet with the time received. A name appears publicly only after it has been reviewed. Screenshots, opponent names and scores are not sent.</p>
+        <h3>Bug reports (only if you press Send)</h3>
+        <p>Your message, your email if you give one, and, if that box is ticked, your browser, screen size and recent error messages go to the developer by email through Web3Forms. You can use the same form to ask for something to be removed.</p>
+      </details>
+      <p class="disclaimer">Unofficial fan tool. Not made by or affiliated with EA or EA SPORTS. "FC Mobile" is used only to say which game it reads.</p>
     </footer>
 
   </div>

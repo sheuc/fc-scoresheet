@@ -6,7 +6,7 @@
 
 <p align="center">
   Turn your EA SPORTS FC Mobile match screenshots into a goal tally, season stats and a shareable card.<br>
-  Runs entirely in your browser: your screenshots never leave your device.
+  Screenshots are read in your browser and never leave your device.
 </p>
 
 <p align="center">
@@ -29,9 +29,19 @@ You also get:
 
 ## Privacy
 
-There is no server and no account. The OCR engine runs in your browser, your images are never uploaded, and your spreadsheet stays on your device. Share-card choices are remembered in your browser only.
+There is no account, and the app has no server of its own. The text recognition runs in your browser: your screenshots are never uploaded and your spreadsheet stays on your device. Settings are remembered in your browser only. There are no cookies, ads or analytics.
 
-**Community totals (optional).** When you save a scan you can add it to shared community totals: total goals, games and top scorers across everyone who opted in. This is on by default and you can untick it for any scan. Only player names and goal counts are sent. Never your screenshots, opponent names, scores or spreadsheet. After the first visit the app also works offline.
+The page does talk to outside services:
+
+- **GitHub Pages** hosts the site.
+- **Google** (Apps Script) is asked for the community totals every time the page opens, and receives community submissions.
+- **Web3Forms** delivers a bug report to the developer, only when you press Send.
+
+As with any website, these services receive your IP address and basic browser details.
+
+**Community totals (optional).** When you save a scan you can add it to shared community totals: total goals, games and top scorers across everyone who opted in. It is off until you tick the box, and your choice is remembered. It sends player names, goal counts, the number of games and a scrambled ID that stops the same goals being counted twice. It never sends your screenshots, opponent names, scores or spreadsheet. A player's name and goals appear publicly only after the name has been reviewed.
+
+After the first visit the app also works offline.
 
 ## Run it locally
 

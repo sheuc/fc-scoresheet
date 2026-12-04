@@ -17,8 +17,8 @@ function readSent() {
 function writeSent(set) {
   try { localStorage.setItem(SENT_KEY, JSON.stringify([...set].slice(-MAX_REMEMBERED))); } catch { /* private mode: fine */ }
 }
-export function getOptIn() {                    // on unless the user turned it off
-  try { return localStorage.getItem(OPT_KEY) !== "0"; } catch { return true; }
+export function getOptIn() {                    // off unless the user turned it on
+  try { return localStorage.getItem(OPT_KEY) === "1"; } catch { return false; }
 }
 export function setOptIn(on) {
   try { localStorage.setItem(OPT_KEY, on ? "1" : "0"); } catch { /* fine */ }

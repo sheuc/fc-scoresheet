@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
       confirmContainer.innerHTML = `<div class="confirm-actions"><button id="saveBtn" class="primary">${ic("save")}Save to spreadsheet</button>
         <button id="editBtn" type="button" class="btn-cancel">${ic("edit")}Edit results</button></div>
         <div class="hint-text">After saving you'll get a downloadable updated file.</div>
-        ${communityEnabled() ? `<label class="check community-opt"><input type="checkbox" id="communityOpt"${getOptIn() ? " checked" : ""}> <span>Add this scan to the community totals <span class="opt">(only player names and goal counts are sent, never screenshots or opponents)</span></span></label>` : ""}`;
+        ${communityEnabled() ? `<label class="check community-opt"><input type="checkbox" id="communityOpt"${getOptIn() ? " checked" : ""}> <span>Add this scan to the community totals <span class="opt">(sends player names, goal counts and the number of games, never screenshots or opponents)</span></span></label>` : ""}`;
       $("communityOpt")?.addEventListener("change", e => setOptIn(e.target.checked));
       // The Save button appears exactly where Confirm was, so the second click of a double-click on Confirm would land on it.
       // A repeat click (click count 2+) in the first moments after it appears is ignored; a deliberate click is a first click.
@@ -496,7 +496,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const c = buildContribution(logGoals, gameRecords);
     if (!c) { if (note) { note.hidden = false; note.textContent = "Nothing new to add to the community totals."; } return; }
     const ok = await contribute(c);
-    if (note) { note.hidden = false; note.textContent = ok ? "Added to the community totals. Thank you!" : "Couldn't add this scan to the community totals right now."; }
+    if (note) { note.hidden = false; note.textContent = ok ? "Added to the community totals. Thank you! New player names appear after a review." : "Couldn't add this scan to the community totals right now."; }
     if (ok) refreshCommunity();
   }
   async function refreshCommunity() {

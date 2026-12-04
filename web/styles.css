@@ -971,3 +971,24 @@ body.editing { overflow: hidden; }
   .results-table tbody tr[data-medal] { box-shadow: 3px 0 0 var(--medal) inset; }
   .results-table tbody tr[data-medal] td:first-child { box-shadow: none; padding-left: 0; }
 }
+
+/* ---- introduction, screenshot example, privacy note and disclaimer ---- */
+.intro { margin: 0 0 16px; }
+.intro-lead { margin: 0 0 10px; font-size: 17px; }
+.intro-points { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.intro-points li { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft); border: 1px solid var(--accent-glow); }
+.example, .privacy { font-size: 13.5px; }
+.example { margin-top: 10px; }
+.example summary, .privacy summary { cursor: pointer; width: fit-content; padding: 10px 0; font-weight: 600; border-radius: 8px; }
+.example summary { color: var(--accent-text); }
+.example figure { margin: 4px 0 0; max-width: 640px; }
+.example svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border-strong); }
+.example figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.example ul { margin: 10px 0 0; padding-left: 20px; }
+.example li { margin-bottom: 4px; }
+.app-footer { flex-direction: column; align-items: center; gap: 4px; }
+.privacy { width: 100%; max-width: 640px; color: var(--muted); }
+.privacy summary { margin: 0 auto; padding: 12px; font-size: 14px; font-weight: 400; }
+.privacy h3 { margin: 14px 0 4px; font-size: 13.5px; color: var(--text); }
+.privacy p { margin: 0; }
+.disclaimer { max-width: 640px; margin: 8px 0 0; font-size: 12px; text-align: center; color: var(--muted); }
